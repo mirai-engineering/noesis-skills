@@ -8,6 +8,14 @@ Use this reference with the shared installation skill and integration contract. 
 - Use the official `@mirai-engineering/noesis@0.1.4` npm release for hosted Optimize, or a newer release verified against the same hosted contract. Upgrade older installs using the existing package manager (for example, `npm install @mirai-engineering/noesis@0.1.4`), verify the resolved version, and restart any running noesis runner after the upgrade. Version `0.1.3` targets the retired candidate route and is not compatible with hosted Optimize. Check the exact installed artifact offline before registration: the SDK runner must send candidate requests to `POST https://api.noesisapp.io/v1/chat/completions`. If no compatible published artifact is verified, report the blocker before recording; do not patch the installed SDK or handcraft a replacement runner, claim transport, or adapter protocol. An explicitly approved local tarball is for preview testing only, not evidence of public availability.
 - Reuse the existing package manager and lockfile. Verify the installed package's README, exports, declarations, and optional peers; install only the compatible dependencies required for this attachment. Do not install the Python SDK, backend, dashboard, or AgentOpt for a Node-only workflow.
 
+## Native provider tracing (Trace only)
+
+If the installed SDK exports `createNativeTrace`, see its README for the tested Anthropic Messages client hook. Keep the original client, credentials and normal app launch. Native tracing does not establish candidate replay compatibility.
+
+For the official Gemini Developer API client, use the native hook only if the app already supplies a custom `fetch` and the traced calls do not override it. Wrap that same function. Do not add a custom `fetch` to a default Gemini client just for Noesis: it changes the client's timeout behavior even with recording off. Keep the default transport and explain that Noesis cannot observe those native model calls.
+
+If the app already uses the supported Vercel AI SDK path, its middleware can observe model identity, latency, finish reason and reported usage, but not model prompts or responses. Do not switch frameworks or providers to gain tracing coverage.
+
 ## Prepare one optimization-ready attachment
 
 - In the approved `noesis_integration/` folder, use a shared V3 JSON declaration with canonical labels and raw application outcome, and the same V2 bounded-attempt policy for capture and candidate replay. Agree on labels and prepare both paths before the first optimization-ready capture. Do not invent a separate label-free step.

@@ -38,12 +38,12 @@ Use the official public Noesis client library: noesis_ai (Python >=3.12).
 Read the PyPI README and, after approved installation, bundled docs/examples under
 <application-python-prefix>/share/noesis_ai/. Verify actual installed APIs/version;
 unpublished source does not establish release support. For hosted Optimize, use
-`noesis_ai==0.7.7` or a newer release verified against the same hosted contract.
+`noesis_ai==0.8.0` or a newer release verified against the same hosted contract.
 Upgrade older installations and verify the resolved version; do not bypass this check
 just because the SDK is already installed. The copied onboarding prompt authorizes only SDK installation after a brief
 read-only runtime/package check, including its ordinary dependency resolution and
-manifest/lockfile updates. Use the existing package manager (`uv add "noesis_ai==0.7.7"` for uv
-projects, or `python -m pip install "noesis_ai==0.7.7"` with the existing interpreter for pip).
+manifest/lockfile updates. Use the existing package manager (`uv add "noesis_ai==0.8.0"` for uv
+projects, or `python -m pip install "noesis_ai==0.8.0"` with the existing interpreter for pip).
 Ask before unrelated dependency, runtime or toolchain changes. This exception does not
 authorize other edits, credential use, registration or execution. Never install the unrelated
 noesis package, backend, dashboard or AgentOpt into this application. Reuse existing
